@@ -1,0 +1,29 @@
+[
+  {
+    "id": "TASK-001",
+    "title": "Finish JavaScript assignment",
+    "description": "Complete CRUD, filtering, and localStorage features for the final project.",
+    "priority": "High",
+    "status": "In Progress",
+    "dueDate": "2026-12-15",
+    "createdAt": "2026-12-11T09:00:00.000Z"
+  },
+  {
+    "id": "TASK-002",
+    "title": "Review database lecture",
+    "description": "Review SQL joins, keys, and normalization before the quiz.",
+    "priority": "Medium",
+    "status": "Pending",
+    "dueDate": "2026-12-13",
+    "createdAt": "2026-12-12T09:00:00.000Z"
+  },
+  {
+    "id": "TASK-003",
+    "title": "Prepare group presentation",
+    "description": "Organize slides and practice the project demonstration.",
+    "priority": "High",
+    "status": "Pending",
+    "dueDate": "2026-12-11",
+    "createdAt": "2026-12-13T09:00:00.000Z"
+  }
+]

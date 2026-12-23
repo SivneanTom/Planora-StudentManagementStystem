@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Planora helps students plan tasks, track deadlines, and see their progress.">
+  <title>Planora | Student Task Planner</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%230d9488'/%3E%3Ccircle cx='16' cy='16' r='7' fill='none' stroke='white' stroke-width='2.6' stroke-dasharray='30 14' stroke-linecap='round'/%3E%3Ccircle cx='23' cy='11' r='2.4' fill='%23f5b33d'/%3E%3C/svg%3E">
+  <script type="module" src="js/app.js"></script>
+</head>
+
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#dashboard" data-go-page="dashboard" aria-label="Planora home">
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
+          <rect width="32" height="32" rx="9" fill="#0d9488" />
+          <circle cx="16" cy="16" r="7" fill="none" stroke="#fff" stroke-width="2.6" stroke-dasharray="30 14"
+            stroke-linecap="round" />
+          <circle cx="23" cy="11" r="2.4" fill="#f5b33d" />
+        </svg>
+        <span>Planora</span>
+      </a>
+      <p class="sidebar-label">Workspace</p>
+      <nav class="navigation" aria-label="Main navigation">
+        <button class="nav-link active" data-page="dashboard"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="3" y="3" width="7" height="9" rx="1.5" />
+            <rect x="14" y="3" width="7" height="5" rx="1.5" />
+            <rect x="14" y="12" width="7" height="9" rx="1.5" />
+            <rect x="3" y="16" width="7" height="5" rx="1.5" />
+          </svg>Dashboard</button>
+        <button class="nav-link" data-page="tasks"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M9 11l3 3 8-8" />
+            <path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11" />
+          </svg>My Tasks</button>
+        <button class="nav-link" data-page="calendar"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="3" y="4" width="18" height="17" rx="2" />
+            <path d="M16 2v4M8 2v4M3 10h18" />
+          </svg>Calendar</button>
+      </nav>
+      <button type="button" class="sidebar-bottom profile-button" id="profile-button" aria-haspopup="dialog"
+        title="Click to edit your profile">
+        <div class="avatar" id="profile-avatar">P</div>
+        <div class="profile-text"><strong id="profile-name">Planora Workspace</strong><small id="profile-role">Personal planner</small></div>
+        <svg class="icon profile-edit" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 20h9" />
+          <path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z" />
+        </svg>
+      </button>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="mobile-menu" id="mobile-menu" aria-label="Toggle navigation"><svg class="icon"
+              viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M4 6h16M4 12h16M4 18h16" />
+            </svg></button>
+          <div>
+            <p class="eyebrow" id="today-label">Your workspace</p>
+            <h1 id="page-title">Dashboard</h1>
+          </div>
+        </div>
+        <div class="topbar-actions"><span class="date-chip" id="header-date"></span><button
+            class="button button-primary" id="top-add-task"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 5v14M5 12h14" />
+            </svg>Add task</button></div>
+      </header>
+
+      <!-- DASHBOARD -->
+      <section class="page active" id="dashboard-page">
+        <div class="hero">
+          <div class="hero-text">
+            <h2 id="hero-greeting">Welcome to Planora</h2>
+            <p id="hero-summary">Plan your work, follow your deadlines, and see your progress.</p>
+            <div class="hero-actions"><button class="button button-light" data-open-task><svg class="icon"
+                  viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M12 5v14M5 12h14" />
+                </svg>Create a task</button><button class="button button-ghost" data-go-page="calendar">Open
+                calendar</button></div>
+          </div>
+        </div>
+
+        <div class="stats-grid">
+          <button type="button" class="stat-card stat-card-button" data-filter-reset="all">
+            <span class="stat-icon teal"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01" />
+              </svg></span>
+            <div class="stat-content"><span class="stat-label">All tasks</span><strong id="stat-total">0</strong><small>In your workspace</small></div>
+          </button>
+          <button type="button" class="stat-card stat-card-button" data-filter-deadline="today">
+            <span class="stat-icon indigo"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                <rect x="3" y="4" width="18" height="17" rx="2" />
+                <path d="M16 2v4M8 2v4M3 10h18" />
+              </svg></span>
+            <div class="stat-content"><span class="stat-label">Due today</span><strong id="stat-today">0</strong><small>Scheduled for today</small></div>
+          </button>
+          <button type="button" class="stat-card stat-card-button" data-filter-deadline="overdue">
+            <span class="stat-icon red"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="12" cy="12" r="9" />
+                <path d="M12 8v5M12 16h.01" />
+              </svg></span>
+            <div class="stat-content"><span class="stat-label">Overdue</span><strong id="stat-overdue">0</strong><small>Need your attention</small></div>
+          </button>
+          <button type="button" class="stat-card stat-card-button" data-filter-priority="High">
+            <span class="stat-icon amber"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M5 21V4M5 4h11l-2 4 2 4H5" />
+              </svg></span>
+            <div class="stat-content"><span class="stat-label">High priority</span><strong id="high-priority-count">0</strong><small>Important open tasks</small></div>
+          </button>
+        </div>
+
+        <div class="dashboard-grid">
+          <article class="panel chart-panel">
+            <div class="panel-heading">
+              <div>
+                <h3>Work status breakdown</h3>
+                <p>Distribution across Pending, In Progress, and Completed</p>
+              </div>
+              <span class="chart-badge" id="chart-total-badge">0 tasks</span>
+            </div>
+            <div class="donut-layout">
+              <div class="donut-stage" id="status-chart" role="img" aria-label="Task status distribution chart"></div>
+              <div class="donut-legend" id="status-legend"></div>
+            </div>
+          </article>
+
+          <article class="panel progress-panel">
+            <div class="panel-heading">
+              <div>
+                <h3>Overall progress</h3>
+                <p>Completion rate and open workload by priority</p>
+              </div>
+              <button class="text-link" id="view-high-priority">High priority</button>
+            </div>
+            <div class="progress-summary"><strong id="progress-percent">0%</strong><span id="progress-fraction">0 of 0
+                tasks completed</span></div>
+            <div class="progress-track">
+              <div id="progress-fill" class="progress-fill"></div>
+            </div>
+            <div class="progress-foot"><span id="progress-message">Keep going, every task counts.</span><strong id="stat-completed">0
+                completed</strong></div>
+            <div class="priority-breakdown">
+              <p class="breakdown-title">Open tasks by priority</p>
+              <div class="priority-bars" id="priority-bars"></div>
+            </div>
+          </article>
+        </div>
+
+        <article class="panel">
+          <div class="panel-heading">
+            <div>
+              <h3>Upcoming deadlines</h3>
+              <p>Your next tasks ordered by due date</p>
+            </div><button class="text-link" data-go-page="tasks">View all tasks</button>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Task</th>
+                  <th>Priority</th>
+                  <th>Status</th>
+                  <th>Due date</th>
+                  <th>Time left</th>
+                </tr>
+              </thead>
+              <tbody id="upcoming-table"></tbody>
+            </table>
+          </div>
+        </article>
+      </section>
+
+      <!-- TASKS -->
+      <section class="page" id="tasks-page">
+        <div class="date-scope-bar">
+          <div class="date-scope-left">
+            <span class="scope-heading">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                <rect x="3" y="4" width="18" height="17" rx="2" />
+                <path d="M16 2v4M8 2v4M3 10h18" />
+              </svg>
+              Schedule
+            </span>
+            <div class="scope-pills" id="date-scope-pills" role="group" aria-label="Filter tasks by date">
+              <button type="button" class="scope-pill is-active" data-date-scope="all" aria-pressed="true">
+                All days <span class="scope-count" id="scope-count-all">0</span>
+              </button>
+              <button type="button" class="scope-pill" data-date-scope="today" aria-pressed="false">
+                Today <span class="scope-count" id="scope-count-today">0</span>
+              </button>
+              <button type="button" class="scope-pill" data-date-scope="week" aria-pressed="false">
+                Next 7 days <span class="scope-count" id="scope-count-week">0</span>
+              </button>
+              <button type="button" class="scope-pill" data-date-scope="overdue" aria-pressed="false">
+                Overdue <span class="scope-count" id="scope-count-overdue">0</span>
+              </button>
+            </div>
+          </div>
+          <div class="date-scope-right">
+            <span class="scope-summary-text" id="scope-summary-text">Showing all dates</span>
+            <label class="custom-date-picker" title="Filter by a specific date">
+              <span class="sr-only">Pick a specific date</span>
+              <input type="date" id="custom-date-filter" aria-label="Filter by specific date">
+            </label>
+          </div>
+        </div>
+
+        <div class="status-modules-grid" id="status-modules" role="tablist" aria-label="Task status modules">
+          <button type="button" class="status-module module-pending is-active" role="tab" aria-selected="true"
+            data-module-status="Pending">
+            <div class="module-top">
+              <span class="module-icon pending"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                  <circle cx="12" cy="12" r="9" />
+                  <path d="M12 7v5l3 2" />
+                </svg></span>
+              <div class="module-title-group">
+                <h3>Pending</h3>
+                <p>Waiting to start</p>
+              </div>
+              <span class="module-state-pill">Viewing</span>
+            </div>
+            <div class="module-metric-row">
+              <strong class="module-total" id="module-pending-count">0</strong>
+              <span class="module-share" id="module-pending-share">0% of total</span>
+            </div>
+            <div class="module-bar"><span class="module-bar-fill pending" id="module-pending-bar"></span></div>
+            <div class="module-summary" id="module-pending-summary"></div>
+          </button>
+
+          <button type="button" class="status-module module-progress" role="tab" aria-selected="false"
+            data-module-status="In Progress">
+            <div class="module-top">
+              <span class="module-icon progress"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M21 12a9 9 0 1 1-3-6.7L21 8" />
+                  <path d="M21 3v5h-5" />
+                </svg></span>
+              <div class="module-title-group">
+                <h3>In Progress</h3>
+                <p>Currently working on</p>
+              </div>
+              <span class="module-state-pill">Open</span>
+            </div>
+            <div class="module-metric-row">
+              <strong class="module-total" id="module-progress-count">0</strong>
+              <span class="module-share" id="module-progress-share">0% of total</span>
+            </div>
+            <div class="module-bar"><span class="module-bar-fill progress" id="module-progress-bar"></span></div>
+            <div class="module-summary" id="module-progress-summary"></div>
+          </button>
+
+          <button type="button" class="status-module module-completed" role="tab" aria-selected="false"
+            data-module-status="Completed">
+            <div class="module-top">
+              <span class="module-icon completed"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M20 6L9 17l-5-5" />
+                </svg></span>
+              <div class="module-title-group">
+                <h3>Completed</h3>
+                <p>Finished work</p>
+              </div>
+              <span class="module-state-pill">Open</span>
+            </div>
+            <div class="module-metric-row">
+              <strong class="module-total" id="module-completed-count">0</strong>
+              <span class="module-share" id="module-completed-share">0% of total</span>
+            </div>
+            <div class="module-bar"><span class="module-bar-fill completed" id="module-completed-bar"></span></div>
+            <div class="module-summary" id="module-completed-summary"></div>
+          </button>
+        </div>
+
+        <article class="panel tasks-table-panel">
+          <div class="tasks-panel-header">
+            <div class="tasks-panel-title">
+              <span class="column-dot pending-dot" id="active-module-dot"></span>
+              <div>
+                <div class="tasks-title-line">
+                  <h2 id="active-module-title">Pending Tasks</h2>
+                  <span class="result-pill" id="task-result-count">0 tasks</span>
+                  <button type="button" class="show-all-pill" id="show-all-statuses">View all statuses</button>
+                </div>
+                <p id="active-module-subtitle">Tasks waiting to be started. Click any module above to switch views.</p>
+              </div>
+            </div>
+            <div class="data-actions">
+              <button type="button" class="button button-primary" id="module-add-task"><svg class="icon"
+                  viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M12 5v14M5 12h14" />
+                </svg>Add task</button>
+              <button type="button" class="button button-outline" id="export-json"><svg class="icon"
+                  viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M12 3v12m0 0l-4-4m4 4l4-4M4 21h16" />
+                </svg>Export JSON</button>
+              <label class="button button-outline file-button"><svg class="icon" viewBox="0 0 24 24"
+                  aria-hidden="true">
+                  <path d="M12 21V9m0 0l-4 4m4-4l4 4M4 3h16" />
+                </svg>Import JSON<input id="import-json" type="file" accept=".json,application/json" hidden></label>
+            </div>
+          </div>
+
+          <div class="table-toolbar">
+            <label class="search-box"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="11" cy="11" r="7" />
+                <path d="M21 21l-4.3-4.3" />
+              </svg><input id="search-input" type="search" placeholder="Search tasks by title or description..."
+                aria-label="Search tasks"></label>
+            <select id="priority-filter" aria-label="Filter by priority">
+              <option value="all">All priorities</option>
+              <option>High</option>
+              <option>Medium</option>
+              <option>Low</option>
+            </select>
+            <select id="sort-select" aria-label="Sort tasks">
+              <option value="due-asc">Due date: earliest</option>
+              <option value="due-desc">Due date: latest</option>
+              <option value="priority-desc">Priority: high to low</option>
+              <option value="priority-asc">Priority: low to high</option>
+              <option value="title-asc">Title: A to Z</option>
+            </select>
+            <button type="button" class="button button-quiet" id="reset-filters">Reset</button>
+          </div>
+
+          <div class="table-wrap tasks-table-wrap">
+            <table class="tasks-table">
+              <thead>
+                <tr>
+                  <th>Task</th>
+                  <th>Priority</th>
+                  <th>Status</th>
+                  <th>Due date</th>
+                  <th>Time left</th>
+                  <th class="actions-col">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="tasks-table-body"></tbody>
+            </table>
+          </div>
+        </article>
+        <p class="data-note">Your tasks are saved in this browser using localStorage. Export a JSON backup to move your
+          data.</p>
+      </section>
+
+      <!-- CALENDAR -->
+      <section class="page" id="calendar-page">
+        <div class="page-intro">
+          <div>
+            <h2>Calendar and schedule</h2>
+            <p>Select any date to view scheduled work or add a new task for that day.</p>
+          </div>
+          <div class="calendar-controls">
+            <button type="button" class="button button-quiet" id="calendar-today">Today</button>
+            <button type="button" class="button button-outline" id="previous-month" aria-label="Previous month"><svg
+                class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M15 18l-6-6 6-6" />
+              </svg></button><strong id="calendar-month-label"></strong><button type="button"
+              class="button button-outline" id="next-month" aria-label="Next month"><svg class="icon"
+                viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M9 18l6-6-6-6" />
+              </svg></button>
+          </div>
+        </div>
+        <div class="calendar-layout">
+          <article class="panel calendar-panel">
+            <div class="calendar-weekdays">
+              <span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span>
+            </div>
+            <div class="calendar-days" id="calendar-days"></div>
+          </article>
+          <aside class="panel selected-day-panel">
+            <div class="selected-day-header">
+              <div>
+                <h3 id="selected-day-title">Select a date</h3>
+                <p id="selected-day-subtitle">Tasks scheduled for this day</p>
+              </div>
+              <button type="button" class="button button-primary button-sm" id="calendar-add-task"><svg class="icon"
+                  viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M12 5v14M5 12h14" />
+                </svg>Add task</button>
+            </div>
+            <div id="selected-day-tasks" class="selected-day-tasks">
+              <p class="empty-message">Choose a day on the calendar.</p>
+            </div>
+            <div class="selected-day-footer" id="selected-day-footer" hidden>
+              <button type="button" class="text-link" id="calendar-view-in-tasks">Open this day in My Tasks &rarr;</button>
+            </div>
+          </aside>
+        </div>
+      </section>
+      <footer class="footer">Planora &middot; Student JavaScript Final Project &middot; Your data stays in your browser
+      </footer>
+    </main>
+  </div>
+
+  <div class="modal-backdrop" id="task-modal" aria-hidden="true">
+    <section class="task-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="modal-heading">
+        <div>
+          <p class="eyebrow">Task details</p>
+          <h2 id="modal-title">Create a task</h2>
+        </div><button class="icon-button" id="close-modal" aria-label="Close">&times;</button>
+      </div>
+      <form id="task-form" novalidate>
+        <input type="hidden" id="task-id">
+        <div class="form-field"><label for="task-title">Task title <span>*</span></label><input id="task-title"
+            maxlength="80" placeholder="e.g. Complete JavaScript assignment" required><small class="field-error"
+            id="title-error"></small></div>
+        <div class="form-field"><label for="task-description">Description</label><textarea id="task-description"
+            rows="3" maxlength="500" placeholder="Add notes or details about this task..."></textarea><small
+            class="field-hint">Maximum 500 characters.</small></div>
+        <div class="form-row">
+          <div class="form-field"><label for="task-priority">Priority <span>*</span></label><select id="task-priority">
+              <option>Medium</option>
+              <option>High</option>
+              <option>Low</option>
+            </select><small class="field-error" id="priority-error"></small></div>
+          <div class="form-field"><label for="task-status">Status <span>*</span></label><select id="task-status">
+              <option>Pending</option>
+              <option>In Progress</option>
+              <option>Completed</option>
+            </select><small class="field-error" id="status-error"></small></div>
+        </div>
+        <div class="form-field"><label for="task-due-date">Due date</label><input id="task-due-date" type="date"><small
+            class="field-error" id="date-error"></small></div>
+        <div class="form-error-banner" id="form-error" role="alert"></div>
+        <div class="modal-actions"><button type="button" class="button button-quiet"
+            id="cancel-modal">Cancel</button><button type="submit" class="button button-primary"
+            id="save-task-button">Save task</button></div>
+      </form>
+    </section>
+  </div>
+  <div class="modal-backdrop" id="profile-modal" aria-hidden="true">
+    <section class="task-modal profile-modal" role="dialog" aria-modal="true" aria-labelledby="profile-title">
+      <div class="modal-heading">
+        <div>
+          <p class="eyebrow">Your account</p>
+          <h2 id="profile-title">Edit profile</h2>
+        </div><button type="button" class="icon-button" id="close-profile" aria-label="Close">&times;</button>
+      </div>
+      <form id="profile-form" novalidate>
+        <div class="profile-photo-row">
+          <div class="avatar avatar-large" id="profile-preview">P</div>
+          <div class="profile-photo-actions">
+            <label class="button button-outline file-button">Upload photo<input id="profile-photo-input" type="file" accept="image/*" hidden></label>
+            <button type="button" class="button button-quiet" id="profile-remove-photo" hidden>Remove photo</button>
+          </div>
+        </div>
+        <div class="form-field"><label for="profile-name-input">Name <span>*</span></label><input id="profile-name-input" maxlength="30" placeholder="Your name" autocomplete="name"><small class="field-error" id="profile-name-error"></small></div>
+        <div class="form-field"><label for="profile-role-input">Role or subtitle</label><input id="profile-role-input" maxlength="40" placeholder="e.g. Student, Team lead"></div>
+        <div class="form-field"><label id="profile-color-label">Avatar colour</label>
+          <div class="color-swatches" id="profile-colors" role="radiogroup" aria-labelledby="profile-color-label">
+            <button type="button" class="color-swatch" role="radio" data-color="#0d9488" style="background:#0d9488" aria-label="Teal"></button>
+            <button type="button" class="color-swatch" role="radio" data-color="#3b5bdb" style="background:#3b5bdb" aria-label="Blue"></button>
+            <button type="button" class="color-swatch" role="radio" data-color="#7c3aed" style="background:#7c3aed" aria-label="Violet"></button>
+            <button type="button" class="color-swatch" role="radio" data-color="#db2777" style="background:#db2777" aria-label="Pink"></button>
+            <button type="button" class="color-swatch" role="radio" data-color="#ea580c" style="background:#ea580c" aria-label="Orange"></button>
+            <button type="button" class="color-swatch" role="radio" data-color="#475569" style="background:#475569" aria-label="Slate"></button>
+          </div>
+        </div>
+        <div class="modal-actions"><button type="button" class="button button-quiet" id="reset-profile">Reset</button><button type="button" class="button button-quiet" id="cancel-profile">Cancel</button><button type="submit" class="button button-primary">Save profile</button></div>
+      </form>
+    </section>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+
+</html>
